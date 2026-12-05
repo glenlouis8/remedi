@@ -2,83 +2,78 @@
 
 import Link from 'next/link';
 import { useAuth, useClerk } from '@clerk/nextjs';
-import { ShieldCheck, ArrowRight, CheckCircle, Shield, Zap, Eye, Play } from 'lucide-react';
+import { ShieldCheck, ArrowRight, CheckCircle, Play } from 'lucide-react';
 
-const steps = [
-  {
-    icon: <Shield size={18} className="text-violet-400" />,
-    n: '01',
-    title: 'Connect AWS',
-    body: 'One-click CloudFormation setup creates a least-privilege IAM user. No admin access required. Revoke anytime.',
-  },
-  {
-    icon: <Eye size={18} className="text-violet-400" />,
-    n: '02',
-    title: 'Get your report',
-    body: 'Eight specialist AI agents scan IAM, S3, EC2, VPCs, security groups, RDS, Lambda, and CloudTrail in parallel against CIS benchmarks.',
-  },
-  {
-    icon: <Zap size={18} className="text-violet-400" />,
-    n: '03',
-    title: 'Approve and fix',
-    body: 'Review each finding individually. Approve the ones you want fixed — Remedi runs the fix and verifies it held.',
-  },
+const stages = [
+  { name: 'Scan', body: 'Eight agents read IAM, S3, EC2, VPCs, security groups, RDS, Lambda and CloudTrail in parallel. Read only.' },
+  { name: 'Report', body: 'Each finding becomes one line naming the resource and the one tool that fixes it.' },
+  { name: 'Approve', body: 'You approve all of it, some of it, or stop. No answer in 30 minutes and the scan aborts.' },
+  { name: 'Fix', body: 'Code parses the report into tool calls. No model runs in this step.' },
+  { name: 'Verify', body: 'Every fixed resource is audited again before the scan is called secure.' },
+];
+
+// Real lines from the recorded demo run (frontend/public/demo_run.json, SCAN-DEMO0001)
+const report = [
+  { sev: 'CRITICAL', res: 'dev-intern', tool: 'restrict_iam_user', result: 'AdministratorAccess swapped for ReadOnlyAccess' },
+  { sev: 'CRITICAL', res: 'demo-orders-db', tool: 'remediate_rds_public_access', result: 'Public access disabled' },
+  { sev: 'HIGH', res: 'sg-0demo00000000001', tool: 'revoke_security_group_ingress', result: 'Port 22 rule revoked' },
+  { sev: 'HIGH', res: 'i-0demo00000000001', tool: 'stop_instance', result: 'Stopped as a quarantine', quarantine: true },
 ];
 
 const safeguards = [
   { title: 'Nothing changes without your yes', body: 'The approval gate is enforced in code, not in a prompt. A scan nobody approves aborts after 30 minutes.' },
   { title: 'Protected users stay untouched', body: 'The IAM user Remedi runs as is always protected, plus any users you add to the list.' },
   { title: 'Least-privilege access', body: 'A CloudFormation stack creates the one IAM user Remedi uses. Delete the stack to revoke it.' },
-  { title: 'Keys encrypted, then gone', body: 'AWS keys are Fernet-encrypted at rest and purged after 30 idle minutes or when you sign out.' },
+  { title: 'Keys encrypted, then gone', body: 'AWS keys are encrypted at rest and purged after 30 idle minutes or when you sign out.' },
   { title: 'Every fix is re-checked', body: 'A verifier re-audits each fixed resource and only calls the scan secure if the problem is gone.' },
 ];
+
+const limits = [
+  { title: 'One region', body: 'It scans the region you connect. Resources in other regions are not checked yet.' },
+  { title: 'Quarantine, not re-encrypt', body: 'An EC2 instance with an unencrypted root volume is stopped, not rebuilt. Re-encrypting it is a manual step.' },
+  { title: 'No rollback', body: 'Fixes are real changes. Stopped instances and revoked rules stay that way until you undo them in AWS.' },
+  { title: 'Three scans a day', body: 'Per connected account, free.' },
+];
+
+const GITHUB = 'https://github.com/glenlouis8/remedi';
 
 export default function HomePage() {
   const { isSignedIn } = useAuth();
   const { signOut } = useClerk();
+  const primaryHref = isSignedIn ? '/dashboard' : '/sign-up';
+  const primaryLabel = isSignedIn ? 'Go to dashboard' : 'Scan my AWS account';
 
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-        .font-sora { font-family: 'Space Grotesk', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+        .font-display { font-family: 'Geologica', sans-serif; }
         .font-mono-code { font-family: 'JetBrains Mono', monospace; }
-        .text-gradient {
-          background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 60%, #c4b5fd 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-        .fade-up {
-          animation: fadeup 0.6s ease both;
-        }
+        .fade-up { animation: fadeup 0.6s ease both; }
         @keyframes fadeup {
           from { opacity: 0; transform: translateY(16px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
+        @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
       `}</style>
 
-      <div className="min-h-screen bg-[#09090b] text-white flex flex-col font-sora">
+      <div className="min-h-screen bg-[#09090b] text-white flex flex-col font-display">
 
         {/* Nav */}
         <nav className="relative z-10 flex items-center justify-between px-4 sm:px-8 py-5 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-500/25 flex items-center justify-center">
-              <ShieldCheck size={15} className="text-violet-400" />
+            <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center">
+              <ShieldCheck size={15} className="text-white" />
             </div>
             <span className="font-semibold tracking-tight text-white">Remedi</span>
             <span className="text-xs font-medium px-1.5 py-0.5 rounded-full border font-mono-code" style={{ color: '#f59e0b', borderColor: 'rgba(245,158,11,0.25)', background: 'rgba(245,158,11,0.08)' }}>beta</span>
           </div>
           <div className="flex items-center gap-3 sm:gap-6">
             <Link href="/about" className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">About</Link>
-            <Link href="/developer" className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">Built by</Link>
+            <a href={GITHUB} className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">GitHub</a>
             {isSignedIn ? (
               <>
-                <Link href="/dashboard" className="text-sm bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors">
+                <Link href="/dashboard" className="text-sm bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors">
                   Dashboard
                 </Link>
                 <button onClick={() => signOut({ redirectUrl: '/' })} className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">
@@ -87,9 +82,9 @@ export default function HomePage() {
               </>
             ) : (
               <>
-                <Link href="/sign-in" className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">Sign in</Link>
-                <Link href="/sign-up" className="text-sm bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors">
-                  Try free
+                <Link href="/sign-in" className="text-sm text-slate-400 hover:text-white transition-colors">Sign in</Link>
+                <Link href="/sign-up" className="text-sm bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors">
+                  Scan my AWS account
                 </Link>
               </>
             )}
@@ -100,51 +95,46 @@ export default function HomePage() {
 
           {/* Hero */}
           <div className="text-center pt-24 pb-16 max-w-3xl fade-up">
-            <h1 className="text-5xl sm:text-6xl font-bold tracking-tight leading-[1.1] mb-6 text-white">
-              Your AWS account<br />
-              has vulnerabilities.{' '}
-              <span className="text-gradient">We fix them.</span>
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.08] mb-6 text-white [text-wrap:balance]">
+              Your AWS account has vulnerabilities. <span className="text-slate-400">Remedi fixes them.</span>
             </h1>
             <p className="text-slate-400 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
-              Connect your account, get a full security audit across 8 services in minutes, and fix every finding — only after you approve it.
+              Eight agents check your account against the CIS AWS Foundations Benchmark. Nothing changes until you approve the fixes.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up delay-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href={isSignedIn ? '/dashboard' : '/sign-up'}
-                className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-violet-500/20"
+                href={primaryHref}
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-6 py-3 rounded-xl transition-colors"
               >
-                {isSignedIn ? 'Go to dashboard' : 'Scan my AWS account'} <ArrowRight size={16} />
+                {primaryLabel} <ArrowRight size={16} />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 border border-white/10 hover:border-violet-500/40 hover:bg-violet-500/5 px-5 py-3 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 border border-white/15 hover:border-white/30 hover:bg-white/5 px-5 py-3 rounded-xl transition-colors"
               >
-                <Play size={13} className="fill-current text-violet-400" /> Try the demo
-              </Link>
-              <Link href="/about" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors px-4 py-3">
-                How it works
+                <Play size={13} className="fill-current" /> Try the demo
               </Link>
             </div>
-            <p className="mt-4 text-xs text-slate-600">The demo needs no signup and no AWS keys.</p>
+            <p className="mt-4 text-xs text-slate-400">The demo needs no signup and no AWS keys.</p>
           </div>
 
-          {/* Stats row */}
-          <div className="flex items-center gap-8 mb-16 fade-up delay-3">
+          {/* Measured numbers */}
+          <dl className="flex items-start justify-center gap-10 mb-16 text-center">
             {[
-              { value: '8', label: 'services scanned' },
-              { value: '$0.02', label: 'per full scan' },
-              { value: '100%', label: 'fixes re-verified' },
+              { value: '8', label: 'services checked' },
+              { value: '21.4 s', label: 'to a report, demo run' },
+              { value: '~$0.02', label: 'model cost per scan' },
             ].map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <p className="text-2xl font-bold text-white font-mono-code">{value}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{label}</p>
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-xs text-slate-400 mt-1">{label}</dt>
+                <dd className="text-2xl font-medium text-white font-mono-code">{value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
 
           {/* Launch video */}
-          <div className="w-full max-w-3xl mb-20 fade-up delay-4">
-            <div className="bg-[#111116] border border-white/8 rounded-2xl overflow-hidden shadow-2xl shadow-violet-900/20">
+          <div className="w-full max-w-3xl mb-24">
+            <div className="bg-[#111116] border border-white/10 rounded-2xl overflow-hidden">
               <video
                 src="/remedi-launch.mp4"
                 poster="/remedi-launch.jpg"
@@ -162,73 +152,122 @@ export default function HomePage() {
                 className="w-full aspect-video block pointer-events-none"
               />
             </div>
-            <p className="text-center mt-3 text-xs text-slate-600">21 seconds · a real run against the simulated demo account</p>
+            <p className="text-center mt-3 text-xs text-slate-400">21 seconds, a real run against the simulated demo account</p>
           </div>
 
-          {/* Three steps */}
-          <div className="w-full max-w-3xl mb-28">
-            <p className="text-xs font-mono-code text-slate-500 uppercase tracking-widest text-center mb-10">How it works</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {steps.map(({ icon, n, title, body }) => (
-                <div key={n} className="bg-[#111116] border border-white/6 rounded-2xl p-6 hover:border-violet-500/20 transition-colors group">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center group-hover:bg-violet-500/15 transition-colors">
-                      {icon}
+          {/* The approval gate, from the real run */}
+          <section className="w-full max-w-3xl mb-24" aria-labelledby="gate-h">
+            <h2 id="gate-h" className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">It stops and asks first</h2>
+            <p className="text-slate-400 mt-3 mb-8 max-w-xl">This is the report from the demo run, as it waited at the gate. Each line names one resource and the one tool that fixes it.</p>
+            <div className="bg-[#111116] border border-white/10 rounded-xl overflow-hidden">
+              <div className="flex flex-wrap justify-between gap-2 px-5 py-3 border-b border-white/5 text-xs font-mono-code text-slate-400">
+                <span>SCAN-DEMO0001, safety gate</span>
+                <span>9 fixes on 8 resources</span>
+              </div>
+              <ul className="divide-y divide-white/5">
+                {report.map(r => (
+                  <li key={r.tool} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-1 sm:gap-6 px-5 py-4">
+                    <div className="min-w-0">
+                      <p className="text-sm text-white break-words">
+                        <span className={`font-mono-code text-xs mr-2 ${r.sev === 'CRITICAL' ? 'text-red-400' : 'text-orange-300'}`}>{r.sev}</span>
+                        {r.res}
+                      </p>
+                      <p className="text-xs font-mono-code text-slate-400 mt-1 break-words">{r.tool}</p>
                     </div>
-                    <span className="text-xs font-mono-code text-slate-600">{n}</span>
-                  </div>
-                  <h3 className="font-semibold text-white mb-2">{title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{body}</p>
-                </div>
-              ))}
+                    <p className={`text-sm ${r.quarantine ? 'text-amber-300' : 'text-slate-200'}`}>
+                      {r.result}{r.quarantine ? '. Root re-encryption is manual.' : ', verified'}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap justify-between gap-2 px-5 py-3 border-t border-white/5 text-xs text-slate-400">
+                <span>Plus 5 more fixes: S3, VPC flow logs, IMDSv2, Lambda role, CloudTrail.</span>
+                <span className="text-amber-300">Nothing runs until you approve.</span>
+              </div>
             </div>
-          </div>
+          </section>
+
+          {/* How a scan runs */}
+          <section className="w-full max-w-3xl mb-24" aria-labelledby="how-h">
+            <h2 id="how-h" className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-8">How a scan runs</h2>
+            <ol className="border-t border-white/10">
+              {stages.map(({ name, body }) => (
+                <li key={name} className="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] gap-1 sm:gap-6 py-4 border-b border-white/5">
+                  <h3 className={`font-medium ${name === 'Approve' ? 'text-amber-300' : 'text-white'}`}>{name}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           {/* Safeguards */}
-          <div className="w-full max-w-3xl mb-28">
-            <p className="text-xs font-mono-code text-slate-500 uppercase tracking-widest text-center mb-10">Why it&apos;s safe to point at your account</p>
-            <div className="bg-[#111116] border border-white/8 rounded-2xl divide-y divide-white/5">
+          <section className="w-full max-w-3xl mb-24" aria-labelledby="safe-h">
+            <h2 id="safe-h" className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-8">Why it&apos;s safe to point at your account</h2>
+            <div className="bg-[#111116] border border-white/10 rounded-xl divide-y divide-white/5">
               {safeguards.map(({ title, body }) => (
                 <div key={title} className="flex items-start gap-4 px-6 py-5">
-                  <CheckCircle size={16} className="text-violet-400 shrink-0 mt-0.5" />
+                  <CheckCircle size={16} className="text-slate-300 shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-semibold text-white text-sm">{title}</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed mt-1">{body}</p>
+                    <h3 className="font-medium text-white text-sm">{title}</h3>
+                    <p className="text-slate-400 text-sm leading-relaxed mt-1">{body}</p>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Bottom CTA */}
-          <div className="text-center mb-28 max-w-xl">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to secure your account?</h2>
-            <p className="text-slate-400 text-sm mb-8">Takes 2 minutes to connect. No credit card required.</p>
+          {/* Limits */}
+          <section className="w-full max-w-3xl mb-24" aria-labelledby="limits-h">
+            <h2 id="limits-h" className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-8">What it doesn&apos;t do yet</h2>
+            <ul className="border-t border-white/10">
+              {limits.map(({ title, body }) => (
+                <li key={title} className="grid grid-cols-1 sm:grid-cols-[220px_minmax(0,1fr)] gap-1 sm:gap-6 py-4 border-b border-white/5">
+                  <h3 className="font-medium text-white text-sm">{title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Close */}
+          <section className="text-center mb-20 max-w-xl" aria-labelledby="close-h">
+            <h2 id="close-h" className="text-3xl font-semibold tracking-tight text-white mb-4">Your report in about 20 seconds</h2>
+            <p className="text-slate-400 text-sm mb-8">Free, three scans a day. Delete the CloudFormation stack to revoke access.</p>
             <Link
-              href={isSignedIn ? '/dashboard' : '/sign-up'}
-              className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-8 py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-violet-500/20"
+              href={primaryHref}
+              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-8 py-3.5 rounded-xl transition-colors"
             >
-              {isSignedIn ? 'Go to dashboard' : 'Get started free'} <ArrowRight size={16} />
+              {primaryLabel} <ArrowRight size={16} />
             </Link>
-            <p className="mt-4 text-xs text-slate-600">
+            <p className="mt-4 text-xs text-slate-400">
               Just looking?{' '}
-              <Link href="/demo" className="text-slate-400 hover:text-white underline underline-offset-2 transition-colors">
+              <Link href="/demo" className="text-slate-200 hover:text-white underline underline-offset-2 transition-colors">
                 Watch a demo scan
               </Link>
             </p>
+          </section>
+
+          {/* Builder */}
+          <div className="w-full max-w-3xl mb-20 flex flex-col sm:flex-row items-center gap-4 border-t border-white/10 pt-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/glen.jpg" alt="" className="w-10 h-10 rounded-full object-cover" />
+            <p className="text-sm text-slate-400 text-center sm:text-left flex-1">
+              Built and run by <Link href="/developer" className="text-white hover:underline underline-offset-2">Glen Louis</Link>, one engineer.
+              The code, architecture and cost breakdown are public.
+            </p>
+            <a href={GITHUB} className="text-sm text-slate-200 border border-white/15 hover:border-white/30 hover:bg-white/5 px-4 py-2 rounded-lg transition-colors">
+              Read the code
+            </a>
           </div>
 
         </main>
 
-        <footer className="relative z-10 border-t border-white/5 px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center gap-3 sm:justify-between text-xs text-slate-600">
-          <div className="flex items-center gap-2">
-            <ShieldCheck size={13} className="text-violet-500/50" />
-            <span>Remedi</span>
-          </div>
-          <span className="text-center">© {new Date().getFullYear()} — AWS credentials encrypted at rest, deleted on sign out, auto-expire after 30 min of inactivity</span>
+        <footer className="relative z-10 border-t border-white/5 px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center gap-3 sm:justify-between text-xs text-slate-400">
+          <span>© {new Date().getFullYear()} Remedi, built by Glen Louis</span>
           <div className="flex items-center gap-4">
-            <Link href="/about" className="hover:text-slate-400 transition-colors">About</Link>
-            <Link href="/developer" className="hover:text-slate-400 transition-colors">Built by</Link>
+            <Link href="/about" className="hover:text-white transition-colors">About</Link>
+            <a href={GITHUB} className="hover:text-white transition-colors">GitHub</a>
+            <Link href="/developer" className="hover:text-white transition-colors">Built by</Link>
           </div>
         </footer>
       </div>
