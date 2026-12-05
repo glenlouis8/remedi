@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useAuth, useClerk } from '@clerk/nextjs';
-import { ShieldCheck, ArrowRight, CheckCircle, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ShieldCheck, ArrowRight, CheckCircle, Play, Pause } from 'lucide-react';
 
 const stages = [
   { name: 'Scan', body: 'Eight agents read IAM, S3, EC2, VPCs, security groups, RDS, Lambda and CloudTrail in parallel. Read only.' },
@@ -46,9 +47,8 @@ export default function HomePage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-        .font-display { font-family: 'Geologica', sans-serif; }
-        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+        .font-display { font-family: var(--font-geologica), sans-serif; }
+        .font-mono-code { font-family: var(--font-jetbrains-mono), monospace; }
         .fade-up { animation: fadeup 0.6s ease both; }
         @keyframes fadeup {
           from { opacity: 0; transform: translateY(16px); }
@@ -134,24 +134,7 @@ export default function HomePage() {
 
           {/* Launch video */}
           <div className="w-full max-w-3xl mb-24">
-            <div className="bg-[#111116] border border-white/10 rounded-2xl overflow-hidden">
-              <video
-                src="/remedi-launch.mp4"
-                poster="/remedi-launch.jpg"
-                // browsers only autoplay muted video; React doesn't always emit the
-                // muted attribute in server HTML, so set it on the element too
-                ref={el => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                aria-hidden
-                tabIndex={-1}
-                className="w-full aspect-video block pointer-events-none"
-              />
-            </div>
+            <LaunchVideo />
             <p className="text-center mt-3 text-xs text-slate-400">21 seconds, a real run against the simulated demo account</p>
           </div>
 
@@ -272,5 +255,52 @@ export default function HomePage() {
         </footer>
       </div>
     </>
+  );
+}
+
+// Muted loop of a real run. Pausable (WCAG 2.2.2); with reduced motion it waits on the poster until played.
+function LaunchVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // browsers only autoplay muted video; React doesn't always emit the muted attribute in server HTML
+    el.muted = true;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.play().catch(() => {});
+  }, []);
+
+  const toggle = () => {
+    const el = ref.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {}); else el.pause();
+  };
+
+  return (
+    <div className="relative bg-[#111116] border border-white/10 rounded-2xl overflow-hidden">
+      <video
+        ref={ref}
+        src="/remedi-launch.mp4"
+        poster="/remedi-launch-gate.jpg"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        disablePictureInPicture
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        aria-label="Recording of a Remedi scan against the demo account: scan, report, approval, fix and verify"
+        className="w-full aspect-video block"
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? 'Pause video' : 'Play video'}
+        className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-black/60 border border-white/15 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 transition-colors"
+      >
+        {playing ? <Pause size={14} /> : <Play size={14} className="fill-current" />}
+      </button>
+    </div>
   );
 }
