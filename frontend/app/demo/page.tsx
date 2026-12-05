@@ -219,19 +219,18 @@ export default function DemoPage() {
   const phase = scanState === 'scanning' ? (reporting ? 2 : 1) : scanState === 'awaiting_approval' ? 3 : allFixed ? 5 : 4;
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-slate-200" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="min-h-screen bg-[#09090b] text-slate-200" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       {/* Success overlay */}
       {showSuccess && verdict === 'verified' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090b]/75 backdrop-blur-sm px-4" onClick={() => setShowSuccess(false)}>
-          <div className="success-card relative bg-[#111116] border border-violet-500/25 rounded-2xl p-10 shadow-2xl shadow-violet-900/30 text-center w-80 max-w-full" onClick={e => e.stopPropagation()}>
+          <div className="success-card relative bg-[#111116] border border-white/15 rounded-2xl p-10 shadow-2xl shadow-black/40 text-center w-80 max-w-full" onClick={e => e.stopPropagation()}>
             <div className="relative flex items-center justify-center mb-7">
-              <div className="ring-out absolute w-20 h-20 rounded-full border border-violet-400/30" />
-              <div className="ring-out absolute w-20 h-20 rounded-full border border-violet-400/20" style={{ animationDelay: '0.7s' }} />
+              <div className="ring-out absolute w-20 h-20 rounded-full border border-white/15" />
+              <div className="ring-out absolute w-20 h-20 rounded-full border border-white/15" style={{ animationDelay: '0.7s' }} />
               <svg viewBox="0 0 80 80" className="w-20 h-20 relative z-10">
-                <path d="M40 8 L66 19 L66 43 C66 57 54 67 40 72 C26 67 14 57 14 43 L14 19 Z" fill="rgba(139,92,246,0.07)" stroke="#8b5cf6" strokeWidth="2" strokeLinejoin="round" />
-                <polyline points="27,40 36,50 53,30" fill="none" stroke="#8b5cf6" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
+                <path d="M40 8 L66 19 L66 43 C66 57 54 67 40 72 C26 67 14 57 14 43 L14 19 Z" fill="rgba(255,255,255,0.07)" stroke="#e2e8f0" strokeWidth="2" strokeLinejoin="round" />
+                <polyline points="27,40 36,50 53,30" fill="none" stroke="#e2e8f0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
                   style={{ strokeDasharray: 60, strokeDashoffset: 60, animation: 'draw-check 0.55s ease-out 0.25s forwards' }} />
               </svg>
             </div>
@@ -247,7 +246,7 @@ export default function DemoPage() {
       <header className="border-b border-white/6">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft size={14} /> <ShieldCheck size={16} className="text-violet-400" />
+            <ArrowLeft size={14} /> <ShieldCheck size={16} className="text-slate-300" />
             <span className="font-semibold text-slate-100">Remedi</span>
           </Link>
           <a href={REPO} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors">
@@ -278,8 +277,8 @@ export default function DemoPage() {
         {scanState === 'idle' && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-white/8 bg-[#111116] p-6 sm:p-9">
-              <div className="mb-5 w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
-                <ShieldCheck size={20} className="text-violet-400" />
+              <div className="mb-5 w-11 h-11 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center">
+                <ShieldCheck size={20} className="text-slate-300" />
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-slate-100">Watch Remedi secure an AWS account</h1>
               <p className="mt-3 text-sm text-slate-400 leading-relaxed">
@@ -287,14 +286,14 @@ export default function DemoPage() {
                 before it touches anything, fixes them, and then proves the fixes actually held.
               </p>
               <button onClick={startDemo}
-                className="mt-6 inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm">
+                className="mt-6 inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-6 py-3 rounded-lg transition-colors text-sm">
                 <Play size={13} className="fill-current" /> Run demo scan
               </button>
               <p className="mt-3 text-xs text-slate-600">About 30 seconds. No signup, no AWS keys.</p>
             </div>
 
             <div className="rounded-2xl border border-white/8 bg-[#111116] p-6 sm:p-9">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-violet-400">The scenario</p>
+              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300">The scenario</p>
               <h2 className="mt-1 text-base font-semibold text-slate-100">A small company&apos;s AWS account, with eight things wrong</h2>
               <p className="mt-2 text-sm text-slate-400 leading-relaxed">
                 On the surface the account looks fine. In reality there is one planted problem in each of the eight services Remedi checks.
@@ -314,11 +313,11 @@ export default function DemoPage() {
             </div>
 
             <div className="rounded-2xl border border-white/8 bg-[#111116] p-6 sm:p-9">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-violet-400">What Remedi does about it</p>
+              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300">What Remedi does about it</p>
               <ol className="mt-4 space-y-4">
                 {PIPELINE.map((step, i) => (
                   <li key={step.name} className="flex gap-4">
-                    <span className="w-6 h-6 shrink-0 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-xs flex items-center justify-center mt-0.5">{i + 1}</span>
+                    <span className="w-6 h-6 shrink-0 rounded-full border border-white/15 bg-white/5 text-slate-200 text-xs flex items-center justify-center mt-0.5">{i + 1}</span>
                     <div>
                       <p className="text-sm font-semibold text-slate-100">{step.name}</p>
                       <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{step.what}</p>
@@ -371,8 +370,8 @@ export default function DemoPage() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/6">
               <div className="flex items-center gap-3">
                 <div className="relative flex items-center justify-center w-6 h-6">
-                  <span className="absolute w-full h-full rounded-full bg-violet-500/20 animate-ping" />
-                  <span className="w-2 h-2 rounded-full bg-violet-400 relative z-10" />
+                  <span className="absolute w-full h-full rounded-full bg-white/10 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-white relative z-10" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-slate-100">
@@ -384,7 +383,7 @@ export default function DemoPage() {
               <button onClick={cancel} className="text-xs text-slate-500 hover:text-slate-300 border border-white/8 px-3 py-1.5 rounded-lg transition-colors">Stop</button>
             </div>
             <div className="h-px w-full" style={{ background: 'rgba(255,255,255,0.04)' }}>
-              <div className="h-full bg-violet-500/60 transition-all duration-700" style={{ width: `${(doneServices / SERVICE_ORDER.length) * 100}%` }} />
+              <div className="h-full bg-white/60 transition-all duration-700" style={{ width: `${(doneServices / SERVICE_ORDER.length) * 100}%` }} />
             </div>
             <ServiceRows scanItems={scanItems} activeService={activeService} />
           </div>
@@ -406,7 +405,7 @@ export default function DemoPage() {
               <div className="flex items-center gap-2">
                 <button onClick={cancel} className="text-xs text-slate-500 hover:text-slate-300 border border-white/8 hover:border-white/15 px-3 py-2 rounded-lg transition-colors">Cancel</button>
                 <button onClick={approve}
-                  className="flex items-center gap-2 text-sm font-semibold bg-violet-500 hover:bg-violet-400 text-white px-5 py-2 rounded-lg transition-colors">
+                  className="flex items-center gap-2 text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-[#1d1503] px-5 py-2 rounded-lg transition-colors">
                   Approve &amp; apply {plan.length} {plan.length === 1 ? 'fix' : 'fixes'}
                 </button>
               </div>
@@ -426,7 +425,7 @@ export default function DemoPage() {
                         <span className="text-xs font-mono text-slate-500 bg-white/4 border border-white/8 px-2 py-0.5 rounded">{item.resource}</span>
                       </div>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">{reasons[item.resource] || info?.risk || 'Vulnerability detected'}</p>
-                      {info?.does && <p className="text-xs text-slate-500 mt-1.5 leading-relaxed"><span className="text-violet-400/80">Fix:</span> {info.does}</p>}
+                      {info?.does && <p className="text-xs text-slate-500 mt-1.5 leading-relaxed"><span className="text-slate-300">Fix:</span> {info.does}</p>}
                     </div>
                   </div>
                 );
@@ -440,14 +439,14 @@ export default function DemoPage() {
           <div className="rounded-2xl border border-white/8 bg-[#111116] p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                 <h2 className="font-semibold text-slate-100 text-sm">{steps.length > 0 && fixedCount === steps.length ? 'Verifying fixes' : 'Applying fixes'}</h2>
               </div>
               <span className="text-xs text-slate-500">{fixedCount} / {steps.length} done</span>
             </div>
             {steps.length > 0 && (
               <div className="w-full h-1 rounded-full mb-5 overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
-                <div className="h-full rounded-full bg-violet-500 transition-all duration-500" style={{ width: `${(fixedCount / steps.length) * 100}%` }} />
+                <div className="h-full rounded-full bg-white transition-all duration-500" style={{ width: `${(fixedCount / steps.length) * 100}%` }} />
               </div>
             )}
             <div className="space-y-2">
@@ -455,13 +454,13 @@ export default function DemoPage() {
                 const info = REMEDIATION_INFO[step.funcName];
                 return (
                   <div key={i} className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-sm transition-all ${
-                    step.status === 'success' ? 'border-violet-700/40 bg-violet-950/20' :
+                    step.status === 'success' ? 'border-white/15 bg-white/5' :
                     step.status === 'error'   ? 'border-red-700/40 bg-red-950/20' : 'border-white/6 bg-white/2'
                   }`}>
                     <span className="text-base w-5 text-center shrink-0">{info?.icon ?? '🔧'}</span>
                     <span className="flex-1 text-slate-300">{info?.title ?? step.funcName}</span>
                     <span className="text-xs font-mono text-slate-600 hidden sm:inline">{step.resource}</span>
-                    {step.status === 'success' && <CheckCircle size={14} className="text-violet-400 shrink-0" />}
+                    {step.status === 'success' && <CheckCircle size={14} className="text-slate-300 shrink-0" />}
                     {step.status === 'error'   && <XCircle size={14} className="text-red-400 shrink-0" />}
                     {step.status === 'running' && <span className="w-3 h-3 rounded-full border-2 border-amber-400 border-t-transparent animate-spin shrink-0" />}
                   </div>
@@ -481,13 +480,13 @@ export default function DemoPage() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border ${
-                  verdict === 'verified' ? 'text-violet-400 border-violet-700/40 bg-violet-950/20' : 'text-red-400 border-red-700/40 bg-red-950/20'
+                  verdict === 'verified' ? 'text-slate-300 border-white/15 bg-white/5' : 'text-red-400 border-red-700/40 bg-red-950/20'
                 }`}>
                   {verdict === 'verified' ? <CheckCircle size={11} /> : <XCircle size={11} />}
                   {verdict === 'verified' ? `${fixedCount} fixes applied · verified` : 'Verification did not confirm every fix'}
                 </span>
                 <button onClick={startDemo}
-                  className="flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors text-sm">
+                  className="flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors text-sm">
                   <Play size={12} className="fill-current" /> Replay
                 </button>
               </div>
@@ -518,7 +517,7 @@ export default function DemoPage() {
             </div>
 
             <div className="rounded-xl border border-white/8 bg-[#111116] p-5 sm:p-6">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-violet-400">What just happened</p>
+              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300">What just happened</p>
               <ol className="mt-4 space-y-3 text-sm">
                 {[
                   ['Scan', `Eight agents audited ${totalItems} resources across ${doneServices} services. Read-only, all at once.`],
@@ -530,7 +529,7 @@ export default function DemoPage() {
                     : 'The verifier could not confirm every fix, so the run did not count as secure.'],
                 ].map(([name, text], i) => (
                   <li key={name} className="flex gap-3">
-                    <span className="w-5 h-5 shrink-0 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] flex items-center justify-center mt-0.5">{i + 1}</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full border border-white/15 bg-white/5 text-slate-200 text-[10px] flex items-center justify-center mt-0.5">{i + 1}</span>
                     <p className="text-slate-400 leading-relaxed"><span className="text-slate-200 font-medium">{name}.</span> {text}</p>
                   </li>
                 ))}
@@ -540,9 +539,9 @@ export default function DemoPage() {
                 side was simulated. A bad fix would have shown up here as a failed verification.
               </p>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs">
-                <a className="text-violet-400 hover:text-violet-300" href="/demo_run.json" target="_blank" rel="noreferrer">Raw recording</a>
-                <a className="text-violet-400 hover:text-violet-300" href={`${REPO}/blob/main/mcp_server/demo_fixtures.py`} target="_blank" rel="noreferrer">Simulated AWS account</a>
-                <a className="text-violet-400 hover:text-violet-300" href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
+                <a className="text-slate-300 hover:text-white" href="/demo_run.json" target="_blank" rel="noreferrer">Raw recording</a>
+                <a className="text-slate-300 hover:text-white" href={`${REPO}/blob/main/mcp_server/demo_fixtures.py`} target="_blank" rel="noreferrer">Simulated AWS account</a>
+                <a className="text-slate-300 hover:text-white" href={REPO} target="_blank" rel="noreferrer">Source on GitHub</a>
               </div>
             </div>
           </div>
@@ -554,11 +553,11 @@ export default function DemoPage() {
             <button onClick={() => setShowRaw(v => !v)}
               className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-slate-500 hover:text-slate-300 transition-colors">
               <Terminal size={12} /> {showRaw ? 'Hide' : 'Show'} raw agent output
-              {busy && <span className="ml-1 w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />}
+              {busy && <span className="ml-1 w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
             </button>
             {showRaw && (
               <pre ref={rawRef} className="max-h-64 overflow-auto px-4 pb-4 text-[11px] leading-relaxed text-slate-500 whitespace-pre-wrap break-words"
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}>{rawLines.join('\n')}</pre>
+                style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{rawLines.join('\n')}</pre>
             )}
           </div>
         )}
@@ -578,8 +577,8 @@ function Stepper({ current, done }: { current: number; done: boolean }) {
         return (
           <li key={step.name} className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border transition-colors ${
-              state === 'current' ? 'border-violet-500/50 bg-violet-500/15 text-violet-200' :
-              state === 'done'    ? 'border-violet-800/40 bg-violet-950/20 text-violet-400' : 'border-white/8 text-slate-600'
+              state === 'current' ? 'border-white/30 bg-white/10 text-slate-200' :
+              state === 'done'    ? 'border-white/15 bg-white/5 text-slate-300' : 'border-white/8 text-slate-600'
             }`}>
               {state === 'done' ? <CheckCircle size={11} /> : <span className="text-[10px]">{n}</span>}
               {step.name}
@@ -596,11 +595,11 @@ function Narrator({ label, title, live, children }: {
   label: string; title: string; live?: string; children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-violet-500/20 bg-violet-950/10 px-5 py-4">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-violet-400">{label}</p>
+    <div className="rounded-xl border border-white/15 bg-white/5 px-5 py-4">
+      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300">{label}</p>
       <p className="mt-1 text-sm font-semibold text-slate-100">{title}</p>
       <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{children}</p>
-      {live && <p className="mt-2 text-xs font-mono text-violet-300/80">{live}</p>}
+      {live && <p className="mt-2 text-xs font-mono text-slate-200">{live}</p>}
     </div>
   );
 }
@@ -619,13 +618,13 @@ function ServiceRows({ scanItems, activeService }: {
         const isDone = !!items;
         const vulns = items?.filter(i => i.status === 'vulnerable') ?? [];
         return (
-          <div key={svc} className={`flex items-center gap-4 px-5 py-3 transition-colors ${isActive ? 'bg-violet-950/20' : ''}`}>
-            <Icon size={13} className={isActive ? 'text-violet-400' : isDone ? 'text-slate-500' : 'text-slate-700'} />
+          <div key={svc} className={`flex items-center gap-4 px-5 py-3 transition-colors ${isActive ? 'bg-white/5' : ''}`}>
+            <Icon size={13} className={isActive ? 'text-slate-300' : isDone ? 'text-slate-500' : 'text-slate-700'} />
             <span className={`text-sm flex-1 ${isActive ? 'text-slate-100' : isDone ? 'text-slate-400' : 'text-slate-700'}`}
-              style={{ fontFamily: "'JetBrains Mono', monospace" }}>{label}</span>
+              style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{label}</span>
             {isActive && (
-              <span className="flex items-center gap-1.5 text-xs text-violet-400">
-                <span className="w-3 h-3 rounded-full border-2 border-violet-400 border-t-transparent animate-spin" /> scanning
+              <span className="flex items-center gap-1.5 text-xs text-slate-300">
+                <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" /> scanning
               </span>
             )}
             {isDone && vulns.length > 0 && (

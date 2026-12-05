@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ShieldCheck, CheckCircle, Eye, EyeOff, AlertTriangle } from 'lucide-react';
 
-const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`;
+const FONTS = '';
 
 function GoogleIcon() {
   return (
@@ -28,8 +28,8 @@ function GitHubIcon() {
 }
 
 const inputClass = "w-full rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none transition-colors";
-const inputStyle = { background: 'rgba(14,14,18,0.9)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" };
-const inputFocusStyle = { outline: 'none', borderColor: 'rgba(139,92,246,0.4)', boxShadow: '0 0 0 3px rgba(139,92,246,0.08)' };
+const inputStyle = { background: 'rgba(14,14,18,0.9)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "var(--font-jetbrains-mono), monospace" };
+const inputFocusStyle = { outline: 'none', borderColor: 'rgba(255,255,255,0.4)', boxShadow: '0 0 0 3px rgba(255,255,255,0.08)' };
 
 export default function SignUpPage() {
   const { signUp, setActive, isLoaded } = useSignUp();
@@ -103,23 +103,23 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen flex" style={{ background: '#09090b', fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div className="min-h-screen flex" style={{ background: '#09090b', fontFamily: "var(--font-geologica), sans-serif" }}>
       <style>{FONTS}</style>
 
       {/* Grid background */}
       <div className="fixed inset-0 pointer-events-none" style={{
-        backgroundImage: 'linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px)',
+        backgroundImage: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
         backgroundSize: '40px 40px'
       }} />
 
       {/* Left panel */}
       <div className="hidden lg:flex flex-col justify-between w-5/12 px-12 py-10 relative" style={{ borderRight: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none" style={{ background: 'rgba(139,92,246,0.02)' }} />
-        <div className="absolute top-0 right-0 w-px h-full" style={{ background: 'linear-gradient(to bottom, transparent, rgba(139,92,246,0.15), transparent)' }} />
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none" style={{ background: 'rgba(255,255,255,0.02)' }} />
+        <div className="absolute top-0 right-0 w-px h-full" style={{ background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent)' }} />
 
         <Link href="/" className="relative flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-            <ShieldCheck size={16} className="text-violet-400" />
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+            <ShieldCheck size={16} className="text-slate-300" />
           </div>
           <span className="font-semibold text-white tracking-tight">Remedi</span>
         </Link>
@@ -139,14 +139,14 @@ export default function SignUpPage() {
               'Open-source foundation, auditable code',
             ].map(item => (
               <div key={item} className="flex items-center gap-3 text-sm text-slate-400">
-                <CheckCircle size={14} className="text-violet-500 shrink-0" />
+                <CheckCircle size={14} className="text-slate-300 shrink-0" />
                 {item}
               </div>
             ))}
           </div>
         </div>
 
-        <p className="relative text-xs text-slate-700" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+        <p className="relative text-xs text-slate-700" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
           © {new Date().getFullYear()} Remedi
         </p>
       </div>
@@ -156,8 +156,8 @@ export default function SignUpPage() {
         <div className="w-full max-w-sm">
 
           <div className="flex lg:hidden items-center gap-2 mb-8">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-              <ShieldCheck size={14} className="text-violet-400" />
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+              <ShieldCheck size={14} className="text-slate-300" />
             </div>
             <span className="font-semibold text-white">Remedi</span>
           </div>
@@ -245,8 +245,7 @@ export default function SignUpPage() {
                 <button
                   type="submit"
                   disabled={loading || !!oauthLoading}
-                  className="w-full text-white font-semibold py-2.5 rounded-lg transition-all text-sm disabled:opacity-40 disabled:cursor-not-allowed"
-                  style={{ background: 'rgba(139,92,246,1)', boxShadow: '0 0 20px rgba(139,92,246,0.2)' }}
+                  className="w-full bg-white hover:bg-slate-200 text-[#09090b] font-semibold py-2.5 rounded-lg transition-colors text-sm disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {loading ? 'Creating account…' : 'Create account'}
                 </button>
@@ -254,7 +253,7 @@ export default function SignUpPage() {
 
               <p className="text-sm text-slate-600 text-center mt-6">
                 Already have an account?{' '}
-                <Link href="/sign-in" className="text-violet-400 hover:text-violet-300 font-medium transition-colors">Sign in</Link>
+                <Link href="/sign-in" className="text-slate-300 hover:text-white font-medium transition-colors">Sign in</Link>
               </p>
             </>
           ) : (
@@ -291,8 +290,7 @@ export default function SignUpPage() {
                 <button
                   type="submit"
                   disabled={loading || code.length < 6}
-                  className="w-full text-white font-semibold py-2.5 rounded-lg transition-all text-sm disabled:opacity-40 disabled:cursor-not-allowed"
-                  style={{ background: 'rgba(139,92,246,1)', boxShadow: '0 0 20px rgba(139,92,246,0.2)' }}
+                  className="w-full bg-white hover:bg-slate-200 text-[#09090b] font-semibold py-2.5 rounded-lg transition-colors text-sm disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {loading ? 'Verifying…' : 'Verify email'}
                 </button>

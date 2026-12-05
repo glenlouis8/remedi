@@ -13,23 +13,22 @@ export default function AboutPage() {
   const { signOut } = useClerk();
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       {/* Nav */}
       <nav className="relative z-10 flex items-center justify-between px-4 sm:px-8 py-5 border-b border-white/5">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-            <ShieldCheck size={15} className="text-violet-400" />
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+            <ShieldCheck size={15} className="text-slate-300" />
           </div>
           <span className="font-semibold tracking-tight text-white">Remedi</span>
         </Link>
         <div className="flex items-center gap-3 sm:gap-6">
-          <Link href="/about" className="hidden sm:block text-sm text-violet-400 font-medium">About</Link>
+          <Link href="/about" className="hidden sm:block text-sm text-slate-300 font-medium">About</Link>
           <Link href="/developer" className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">Built by</Link>
           {isSignedIn ? (
             <>
-              <Link href="/dashboard" className="text-sm bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors">
+              <Link href="/dashboard" className="text-sm bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors">
                 Dashboard
               </Link>
               <button onClick={() => signOut({ redirectUrl: '/' })} className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">
@@ -39,7 +38,7 @@ export default function AboutPage() {
           ) : (
             <>
               <Link href="/sign-in" className="hidden sm:block text-sm text-slate-400 hover:text-white transition-colors">Sign in</Link>
-              <Link href="/sign-up" className="text-sm bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors">
+              <Link href="/sign-up" className="text-sm bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors">
                 Try free
               </Link>
             </>
@@ -51,14 +50,14 @@ export default function AboutPage() {
 
         {/* ── Hero ── */}
         <section className="max-w-4xl mx-auto px-4 sm:px-8 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-violet-400 border border-violet-500/20 bg-violet-500/8 px-3 py-1.5 rounded-full mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 border border-white/15 bg-white/5 px-3 py-1.5 rounded-full mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
             AI-powered AWS security
           </div>
           <h1 className="text-5xl font-bold text-white leading-tight mb-6">
             Scan. Understand. Fix.
             <br />
-            <span className="text-violet-400">In minutes, not days.</span>
+            <span className="text-slate-300">In minutes, not days.</span>
           </h1>
           <p className="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
             Remedi is an autonomous security agent that audits your AWS account across 8 services, explains every finding in plain English, and fixes everything automatically — after you approve.
@@ -66,7 +65,7 @@ export default function AboutPage() {
           <div className="flex items-center justify-center gap-4">
             <Link
               href={isSignedIn ? '/dashboard' : '/sign-up'}
-              className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-6 py-3 rounded-xl transition-colors"
             >
               {isSignedIn ? 'Go to dashboard' : 'Get started free'} <ArrowRight size={15} />
             </Link>
@@ -94,10 +93,10 @@ export default function AboutPage() {
                   { stat: '80%', label: 'of cloud breaches involve misconfiguration', color: 'text-red-400' },
                   { stat: '197', label: 'average days to identify a cloud breach', color: 'text-amber-400' },
                   { stat: '$4.5M', label: 'average cost of a cloud data breach in 2024', color: 'text-red-400' },
-                  { stat: '< 5 min', label: 'time for Remedi to audit and fix your account', color: 'text-violet-400' },
+                  { stat: '< 5 min', label: 'time for Remedi to audit and fix your account', color: 'text-slate-300' },
                 ].map(({ stat, label, color }) => (
                   <div key={label} className="flex items-center gap-4 rounded-xl border border-white/6 px-5 py-4" style={{ background: 'rgba(14,14,18,0.6)' }}>
-                    <span className={`text-2xl font-bold tabular-nums shrink-0 ${color}`} style={{ fontFamily: "'JetBrains Mono', monospace" }}>{stat}</span>
+                    <span className={`text-2xl font-bold tabular-nums shrink-0 ${color}`} style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{stat}</span>
                     <p className="text-sm text-slate-400">{label}</p>
                   </div>
                 ))}
@@ -152,7 +151,7 @@ export default function AboutPage() {
                   <div key={step} className="relative flex gap-8 pb-10">
                     <div className="w-10 shrink-0 flex flex-col items-center">
                       <div className="w-10 h-10 rounded-full border border-white/10 bg-[#09090b] flex items-center justify-center z-10">
-                        <span className="text-xs font-bold text-slate-500" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{step}</span>
+                        <span className="text-xs font-bold text-slate-500" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{step}</span>
                       </div>
                     </div>
                     <div className="flex-1 pt-1.5">
@@ -221,8 +220,8 @@ export default function AboutPage() {
               ].map(({ Icon, label, audit, fix }) => (
                 <div key={label} className="rounded-xl border border-white/6 p-5" style={{ background: 'rgba(14,14,18,0.6)' }}>
                   <div className="flex items-center gap-2.5 mb-3">
-                    <div className="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.08)' }}>
-                      <Icon size={14} className="text-violet-400" />
+                    <div className="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                      <Icon size={14} className="text-slate-300" />
                     </div>
                     <span className="font-semibold text-white text-sm">{label}</span>
                   </div>
@@ -232,7 +231,7 @@ export default function AboutPage() {
                       <p className="text-xs text-slate-400 leading-relaxed">{audit}</p>
                     </div>
                     <div className="flex gap-2">
-                      <span className="text-xs font-medium text-violet-600 shrink-0 w-10 pt-0.5">Fix</span>
+                      <span className="text-xs font-medium text-slate-300 shrink-0 w-10 pt-0.5">Fix</span>
                       <p className="text-xs text-slate-400 leading-relaxed">{fix}</p>
                     </div>
                   </div>
@@ -281,8 +280,8 @@ export default function AboutPage() {
                 },
               ].map(({ Icon, title, body }) => (
                 <div key={title} className="rounded-xl border border-white/6 p-5" style={{ background: 'rgba(14,14,18,0.6)' }}>
-                  <div className="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center mb-4" style={{ background: 'rgba(139,92,246,0.08)' }}>
-                    <Icon size={14} className="text-violet-400" />
+                  <div className="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center mb-4" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                    <Icon size={14} className="text-slate-300" />
                   </div>
                   <h3 className="font-semibold text-white text-sm mb-2">{title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{body}</p>
@@ -317,8 +316,8 @@ export default function AboutPage() {
                   },
                 ].map(({ Icon, label, detail }) => (
                   <div key={label} className="flex gap-4">
-                    <div className="w-9 h-9 rounded-xl border border-white/8 flex items-center justify-center shrink-0" style={{ background: 'rgba(139,92,246,0.08)' }}>
-                      <Icon size={15} className="text-violet-400" />
+                    <div className="w-9 h-9 rounded-xl border border-white/8 flex items-center justify-center shrink-0" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                      <Icon size={15} className="text-slate-300" />
                     </div>
                     <div>
                       <p className="font-semibold text-white text-sm mb-1">{label}</p>
@@ -346,8 +345,8 @@ export default function AboutPage() {
                   },
                 ].map(({ Icon, label, detail }) => (
                   <div key={label} className="flex gap-4">
-                    <div className="w-9 h-9 rounded-xl border border-white/8 flex items-center justify-center shrink-0" style={{ background: 'rgba(139,92,246,0.08)' }}>
-                      <Icon size={15} className="text-violet-400" />
+                    <div className="w-9 h-9 rounded-xl border border-white/8 flex items-center justify-center shrink-0" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                      <Icon size={15} className="text-slate-300" />
                     </div>
                     <div>
                       <p className="font-semibold text-white text-sm mb-1">{label}</p>
@@ -367,7 +366,7 @@ export default function AboutPage() {
             <p className="text-slate-400 mb-8 max-w-md mx-auto">Connect your AWS account in 2 minutes. The first scan is free and finds issues most teams don&apos;t know they have.</p>
             <Link
               href={isSignedIn ? '/dashboard' : '/sign-up'}
-              className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-7 py-3.5 rounded-xl transition-colors"
             >
               {isSignedIn ? 'Go to dashboard' : 'Get started free'} <ArrowRight size={15} />
             </Link>
@@ -376,7 +375,7 @@ export default function AboutPage() {
 
       </main>
 
-      <footer className="relative z-10 border-t border-white/5 px-8 py-6 text-center text-slate-600 text-xs" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+      <footer className="relative z-10 border-t border-white/5 px-8 py-6 text-center text-slate-600 text-xs" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
         © {new Date().getFullYear()} Remedi
       </footer>
     </div>

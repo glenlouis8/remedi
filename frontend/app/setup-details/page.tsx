@@ -50,12 +50,11 @@ const REMEDIATION_PERMISSIONS = [
 
 export default function SetupDetailsPage() {
   return (
-    <div className="min-h-screen bg-[#09090b] text-white px-6 py-12" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="min-h-screen bg-[#09090b] text-white px-6 py-12" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       {/* Grid background */}
       <div className="fixed inset-0 pointer-events-none" style={{
-        backgroundImage: 'linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px)',
+        backgroundImage: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
         backgroundSize: '40px 40px'
       }} />
 
@@ -64,8 +63,8 @@ export default function SetupDetailsPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
           <Link href="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-              <ShieldCheck size={15} className="text-violet-400" />
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+              <ShieldCheck size={15} className="text-slate-300" />
             </div>
             <span className="font-semibold tracking-tight text-white">Remedi</span>
           </Link>
@@ -80,8 +79,8 @@ export default function SetupDetailsPage() {
         </p>
 
         {/* Safety banner */}
-        <div className="rounded-xl p-4 mb-8" style={{ background: 'rgba(139,92,246,0.06)', border: '1px solid rgba(139,92,246,0.15)' }}>
-          <p className="text-sm font-semibold text-violet-300 mb-2">This setup is designed to be safe and fully reversible.</p>
+        <div className="rounded-xl p-4 mb-8" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)' }}>
+          <p className="text-sm font-semibold text-slate-200 mb-2">This setup is designed to be safe and fully reversible.</p>
           <ul className="space-y-1.5">
             {[
               { label: 'Minimum permissions only.', body: 'The policy grants exactly what Remedi needs — no wildcards, no admin access, no access to your data.' },
@@ -90,9 +89,9 @@ export default function SetupDetailsPage() {
               { label: 'Revoke access anytime in one click.', body: 'Delete the CloudFormation stack and the IAM user, policy, and access key are all gone immediately. Remedi also deletes your credentials from its database the moment you sign out.' },
               { label: 'Credentials are encrypted at rest.', body: 'Remedi stores your access key encrypted with AES-256. They are never logged or shared.' },
             ].map(({ label, body }) => (
-              <li key={label} className="flex items-start gap-2 text-xs text-violet-200/70">
-                <CheckCircle size={13} className="text-violet-500 shrink-0 mt-0.5" />
-                <span><strong className="text-violet-200">{label}</strong> {body}</span>
+              <li key={label} className="flex items-start gap-2 text-xs text-slate-200">
+                <CheckCircle size={13} className="text-slate-300 shrink-0 mt-0.5" />
+                <span><strong className="text-slate-200">{label}</strong> {body}</span>
               </li>
             ))}
           </ul>
@@ -102,21 +101,21 @@ export default function SetupDetailsPage() {
         <div className="space-y-3 mb-10">
           {[
             {
-              title: <>IAM User — <code className="text-violet-400" style={{ fontFamily: "'JetBrains Mono', monospace" }}>remedi-agent</code></>,
+              title: <>IAM User — <code className="text-slate-300" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>remedi-agent</code></>,
               body: 'A dedicated IAM user created solely for Remedi. Using a separate user means you can delete it at any time to immediately revoke all access — no need to touch your main credentials.',
             },
             {
-              title: <>Custom IAM Policy — <code className="text-violet-400" style={{ fontFamily: "'JetBrains Mono', monospace" }}>RemediAgentPolicy</code></>,
-              body: <>A least-privilege policy with exactly the permissions Remedi needs — nothing more. Unlike <code className="px-1 rounded text-slate-300" style={{ background: 'rgba(255,255,255,0.05)', fontFamily: "'JetBrains Mono', monospace" }}>AdministratorAccess</code>, this policy cannot delete databases, access Secrets Manager, touch billing, or read the contents of your S3 buckets.</>,
+              title: <>Custom IAM Policy — <code className="text-slate-300" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>RemediAgentPolicy</code></>,
+              body: <>A least-privilege policy with exactly the permissions Remedi needs — nothing more. Unlike <code className="px-1 rounded text-slate-300" style={{ background: 'rgba(255,255,255,0.05)', fontFamily: "var(--font-jetbrains-mono), monospace" }}>AdministratorAccess</code>, this policy cannot delete databases, access Secrets Manager, touch billing, or read the contents of your S3 buckets.</>,
             },
             {
               title: 'Access Key',
-              body: <>An access key and secret key for the <code className="px-1 rounded text-slate-300" style={{ background: 'rgba(255,255,255,0.05)', fontFamily: "'JetBrains Mono', monospace" }}>remedi-agent</code> user. These appear in the CloudFormation stack's <strong className="text-slate-300">Outputs</strong> tab. Copy them into Remedi. Deleting the stack deletes the key.</>,
+              body: <>An access key and secret key for the <code className="px-1 rounded text-slate-300" style={{ background: 'rgba(255,255,255,0.05)', fontFamily: "var(--font-jetbrains-mono), monospace" }}>remedi-agent</code> user. These appear in the CloudFormation stack's <strong className="text-slate-300">Outputs</strong> tab. Copy them into Remedi. Deleting the stack deletes the key.</>,
             },
           ].map(({ title, body }, i) => (
             <div key={i} className="rounded-xl p-5" style={{ background: 'rgba(14,14,18,0.8)', border: '1px solid rgba(255,255,255,0.07)' }}>
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle size={15} className="text-violet-500 shrink-0" />
+                <CheckCircle size={15} className="text-slate-300 shrink-0" />
                 <p className="font-semibold text-sm text-white">{title}</p>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">{body}</p>
@@ -132,7 +131,7 @@ export default function SetupDetailsPage() {
             {AUDIT_PERMISSIONS.map(p => (
               <div key={p.action} className="flex items-start gap-3 px-5 py-3">
                 <Eye size={13} className="text-slate-600 shrink-0 mt-0.5" />
-                <code className="text-xs text-violet-300/80 w-64 shrink-0" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{p.action}</code>
+                <code className="text-xs text-slate-200 w-64 shrink-0" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{p.action}</code>
                 <p className="text-xs text-slate-500">{p.why}</p>
               </div>
             ))}
@@ -147,7 +146,7 @@ export default function SetupDetailsPage() {
             {REMEDIATION_PERMISSIONS.map(p => (
               <div key={p.action} className="flex items-start gap-3 px-5 py-3">
                 <Lock size={13} className="text-slate-600 shrink-0 mt-0.5" />
-                <code className="text-xs text-violet-300/80 w-64 shrink-0" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{p.action}</code>
+                <code className="text-xs text-slate-200 w-64 shrink-0" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{p.action}</code>
                 <p className="text-xs text-slate-500">{p.why}</p>
               </div>
             ))}
@@ -167,7 +166,7 @@ export default function SetupDetailsPage() {
 
         <Link
           href="/onboarding"
-          className="inline-flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
         >
           <ArrowLeft size={14} /> Back to setup
         </Link>

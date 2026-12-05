@@ -99,9 +99,9 @@ function ServiceCard({ svc, items, isActive, scanState }: {
   const isPending = !hasData && !isActive && scanState === 'scanning';
 
   let cardClass = 'bg-[#111116] border-white/8';
-  if (isActive)                  cardClass = 'bg-violet-950/30 border-violet-700/50 shadow-sm shadow-violet-900/20';
+  if (isActive)                  cardClass = 'bg-white/5 border-white/30 shadow-sm shadow-black/40';
   else if (hasData && vulnCount) cardClass = 'bg-red-950/30 border-red-700/40';
-  else if (hasData)              cardClass = 'bg-violet-950/20 border-violet-800/40';
+  else if (hasData)              cardClass = 'bg-white/5 border-white/15';
   else if (isPending)            cardClass = 'bg-[#111116]/60 border-white/8/50 opacity-40';
 
   return (
@@ -109,19 +109,19 @@ function ServiceCard({ svc, items, isActive, scanState }: {
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
           <Icon size={14} className={
-            isActive ? 'text-violet-400' : hasData && vulnCount ? 'text-red-400' : hasData ? 'text-violet-400' : 'text-slate-700'
+            isActive ? 'text-slate-300' : hasData && vulnCount ? 'text-red-400' : hasData ? 'text-slate-300' : 'text-slate-700'
           } />
           <span className={`text-sm font-medium ${isActive || hasData ? 'text-slate-200' : 'text-slate-700'}`}>{label}</span>
         </div>
-        {isActive && <span className="flex items-center gap-1 text-xs text-violet-400"><span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />scanning</span>}
+        {isActive && <span className="flex items-center gap-1 text-xs text-slate-300"><span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />scanning</span>}
         {!isActive && hasData && vulnCount > 0 && <span className="text-xs text-red-400 font-medium">{vulnCount} issue{vulnCount !== 1 ? 's' : ''}</span>}
-        {!isActive && hasData && vulnCount === 0 && <CheckCircle size={13} className="text-violet-400" />}
+        {!isActive && hasData && vulnCount === 0 && <CheckCircle size={13} className="text-slate-300" />}
       </div>
       {hasData ? (
         <div className="space-y-1.5 mt-2">
           {items.map((item, i) => (
             <div key={i} className="flex items-center gap-2">
-              <span className={`shrink-0 text-xs ${item.status === 'vulnerable' ? 'text-red-400' : 'text-violet-400'}`}>
+              <span className={`shrink-0 text-xs ${item.status === 'vulnerable' ? 'text-red-400' : 'text-slate-300'}`}>
                 {item.status === 'vulnerable' ? '⚠' : '✓'}
               </span>
               <span className="text-xs text-slate-500 font-mono truncate">{item.resource}</span>
@@ -130,7 +130,7 @@ function ServiceCard({ svc, items, isActive, scanState }: {
         </div>
       ) : isActive ? (
         <div className="space-y-1.5 mt-2">
-          {[1, 2].map(i => <div key={i} className="h-3 bg-violet-900/40 rounded animate-pulse" style={{ width: `${50 + i * 20}%` }} />)}
+          {[1, 2].map(i => <div key={i} className="h-3 bg-white/5 rounded animate-pulse" style={{ width: `${50 + i * 20}%` }} />)}
         </div>
       ) : (
         <p className="text-xs text-slate-700 mt-1">—</p>
@@ -584,14 +584,13 @@ export default function Dashboard() {
   if (!accountChecked) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#09090b]">
-        <div className="w-6 h-6 rounded-full border-2 border-violet-500/30 border-t-violet-500 animate-spin" />
+        <div className="w-6 h-6 rounded-full border-2 border-white/15 border-t-white animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#09090b] overflow-hidden" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="flex flex-col h-screen bg-[#09090b] overflow-hidden" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       {/* ── Success overlay ──────────────────────────────────────────────────── */}
       {showSuccess && (
@@ -600,23 +599,23 @@ export default function Dashboard() {
           onClick={() => setShowSuccess(false)}
         >
           <div
-            className="success-card relative bg-[#111116] border border-violet-500/25 rounded-2xl p-10 shadow-2xl shadow-violet-900/30 text-center w-80"
+            className="success-card relative bg-[#111116] border border-white/15 rounded-2xl p-10 shadow-2xl shadow-black/40 text-center w-80"
             onClick={e => e.stopPropagation()}
           >
             {/* Pulsing rings */}
             <div className="relative flex items-center justify-center mb-7">
-              <div className="ring-out absolute w-20 h-20 rounded-full border border-violet-400/30" />
-              <div className="ring-out absolute w-20 h-20 rounded-full border border-violet-400/20" style={{ animationDelay: '0.7s' }} />
+              <div className="ring-out absolute w-20 h-20 rounded-full border border-white/15" />
+              <div className="ring-out absolute w-20 h-20 rounded-full border border-white/15" style={{ animationDelay: '0.7s' }} />
 
               {/* Shield + checkmark */}
               <svg viewBox="0 0 80 80" className="w-20 h-20 relative z-10">
                 <path
                   d="M40 8 L66 19 L66 43 C66 57 54 67 40 72 C26 67 14 57 14 43 L14 19 Z"
-                  fill="rgba(139,92,246,0.07)" stroke="#8b5cf6" strokeWidth="2" strokeLinejoin="round"
+                  fill="rgba(255,255,255,0.07)" stroke="#e2e8f0" strokeWidth="2" strokeLinejoin="round"
                 />
                 <polyline
                   points="27,40 36,50 53,30"
-                  fill="none" stroke="#8b5cf6" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
+                  fill="none" stroke="#e2e8f0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
                   style={{ strokeDasharray: 60, strokeDashoffset: 60, animation: 'draw-check 0.55s ease-out 0.25s forwards' }}
                 />
               </svg>
@@ -633,11 +632,11 @@ export default function Dashboard() {
             {/* Stats */}
             <div className="fade-slide-up flex gap-3 justify-center mb-7" style={{ animationDelay: '0.65s' }}>
               <div className="flex-1 bg-[#09090b] rounded-xl px-4 py-3 border border-white/8">
-                <div className="text-xl font-bold text-violet-400">{fixedCount}</div>
+                <div className="text-xl font-bold text-slate-300">{fixedCount}</div>
                 <div className="text-xs text-slate-500 mt-0.5">Fixed</div>
               </div>
               <div className="flex-1 bg-[#09090b] rounded-xl px-4 py-3 border border-white/8">
-                <div className="text-xl font-bold text-violet-400">✓</div>
+                <div className="text-xl font-bold text-slate-300">✓</div>
                 <div className="text-xs text-slate-500 mt-0.5">Verified</div>
               </div>
             </div>
@@ -715,7 +714,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => { setShowDisclaimer(false); startScan(); }}
-                className="flex items-center gap-2 text-xs font-semibold bg-violet-500 hover:bg-violet-400 text-white px-4 py-2 rounded-lg transition-colors"
+                className="flex items-center gap-2 text-xs font-semibold bg-white hover:bg-slate-200 text-[#09090b] px-4 py-2 rounded-lg transition-colors"
               >
                 <Play size={11} className="fill-current" /> I understand, run scan
               </button>
@@ -730,11 +729,11 @@ export default function Dashboard() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-              <ShieldCheck size={15} className="text-violet-400" />
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+              <ShieldCheck size={15} className="text-slate-300" />
             </div>
             <span className="font-semibold tracking-tight text-white">Remedi</span>
-            <span className="text-xs font-medium px-1.5 py-0.5 rounded-full border" style={{ color: '#f59e0b', borderColor: 'rgba(245,158,11,0.25)', background: 'rgba(245,158,11,0.08)', fontFamily: "'JetBrains Mono', monospace" }}>beta</span>
+            <span className="text-xs font-medium px-1.5 py-0.5 rounded-full border" style={{ color: '#f59e0b', borderColor: 'rgba(245,158,11,0.25)', background: 'rgba(245,158,11,0.08)', fontFamily: "var(--font-jetbrains-mono), monospace" }}>beta</span>
           </Link>
 
           {/* Tab nav */}
@@ -747,7 +746,7 @@ export default function Dashboard() {
               <button key={key} onClick={() => setView(key)}
                 className={`flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-lg text-sm transition-colors ${
                   view === key
-                    ? 'bg-violet-500/10 text-violet-400 font-medium'
+                    ? 'bg-white/5 text-slate-300 font-medium'
                     : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'
                 }`}>
                 <Icon size={14} />
@@ -780,7 +779,7 @@ export default function Dashboard() {
                 disabled={scanState === 'scanning' || scanState === 'remediating'}
                 className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors disabled:opacity-40 ${
                   selectedAccount === a.account_name
-                    ? 'bg-violet-500/10 border-violet-500/30 text-violet-400'
+                    ? 'bg-white/5 border-white/15 text-slate-300'
                     : 'hidden sm:inline-flex border-white/8 text-slate-500 hover:text-slate-300 hover:border-white/15'
                 }`}
               >
@@ -788,7 +787,7 @@ export default function Dashboard() {
               </button>
             ))}
             {accounts.length < 3 && (
-              <Link href="/onboarding" className="hidden sm:flex items-center gap-1 text-xs font-medium border border-violet-500/30 text-violet-400 hover:bg-violet-500/10 px-3 py-1.5 rounded-lg transition-colors">
+              <Link href="/onboarding" className="hidden sm:flex items-center gap-1 text-xs font-medium border border-white/15 text-slate-300 hover:bg-white/5 px-3 py-1.5 rounded-lg transition-colors">
                 + Add account
               </Link>
             )}
@@ -799,8 +798,8 @@ export default function Dashboard() {
                 onClick={() => setDropdownOpen(v => !v)}
                 className="flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-lg border border-white/8 hover:border-white/15 hover:bg-white/4 transition-colors"
               >
-                <div className="w-6 h-6 rounded-full bg-violet-500/15 border border-violet-500/25 flex items-center justify-center">
-                  <span className="text-xs font-semibold text-violet-400">{userInitial}</span>
+                <div className="w-6 h-6 rounded-full bg-white/10 border border-white/15 flex items-center justify-center">
+                  <span className="text-xs font-semibold text-slate-300">{userInitial}</span>
                 </div>
                 <ChevronRight size={11} className={`text-slate-600 transition-transform ${dropdownOpen ? 'rotate-90' : 'rotate-0'}`} />
               </button>
@@ -888,7 +887,7 @@ export default function Dashboard() {
                         <Lock size={12} />
                         Protect users
                         {protectedUsers.length > 0 && (
-                          <span className="ml-0.5 bg-violet-500/20 text-violet-400 text-xs px-1.5 py-0.5 rounded-full font-medium">{protectedUsers.length}</span>
+                          <span className="ml-0.5 bg-white/10 text-slate-300 text-xs px-1.5 py-0.5 rounded-full font-medium">{protectedUsers.length}</span>
                         )}
                       </button>
                       {iamPickerOpen && (
@@ -916,7 +915,7 @@ export default function Dashboard() {
                                   <label key={u} className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/3 cursor-pointer transition-colors">
                                     <input type="checkbox" checked={checked}
                                       onChange={() => setProtectedUsers(prev => checked ? prev.filter(x => x !== u) : [...prev, u])}
-                                      className="accent-violet-500" />
+                                      className="accent-slate-200" />
                                     <span className="text-xs font-mono text-slate-300 truncate">{u}</span>
                                   </label>
                                 );
@@ -932,7 +931,7 @@ export default function Dashboard() {
                       <button
                         onClick={() => setShowDisclaimer(true)}
                         disabled={scansRemaining === 0}
-                        className="flex items-center gap-2 bg-violet-500 hover:bg-violet-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-4 py-2 rounded-lg transition-colors text-sm"
+                        className="flex items-center gap-2 bg-white hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors text-sm"
                       >
                         <Play size={12} className="fill-current" />
                         {scansRemaining === 0 ? 'Limit reached' : 'Run scan'}
@@ -1008,8 +1007,8 @@ export default function Dashboard() {
                 <div className="flex items-center justify-between px-5 py-4 border-b border-white/6">
                   <div className="flex items-center gap-3">
                     <div className="relative flex items-center justify-center w-6 h-6">
-                      <span className="absolute w-full h-full rounded-full bg-violet-500/20 animate-ping" />
-                      <span className="w-2 h-2 rounded-full bg-violet-400 relative z-10" />
+                      <span className="absolute w-full h-full rounded-full bg-white/10 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-white relative z-10" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-100">
@@ -1028,7 +1027,7 @@ export default function Dashboard() {
 
                 {/* Progress bar */}
                 <div className="h-px w-full" style={{ background: 'rgba(255,255,255,0.04)' }}>
-                  <div className="h-full bg-violet-500/60 transition-all duration-700"
+                  <div className="h-full bg-white/60 transition-all duration-700"
                     style={{ width: `${(Object.keys(scanItems).length / SERVICE_ORDER.length) * 100}%` }} />
                 </div>
 
@@ -1042,14 +1041,14 @@ export default function Dashboard() {
                     const vulns    = items?.filter(i => i.status === 'vulnerable') ?? [];
 
                     return (
-                      <div key={svc} className={`flex items-center gap-4 px-5 py-3 transition-colors ${isActive ? 'bg-violet-950/20' : ''}`}>
-                        <Icon size={13} className={isActive ? 'text-violet-400' : isDone ? 'text-slate-500' : 'text-slate-700'} />
+                      <div key={svc} className={`flex items-center gap-4 px-5 py-3 transition-colors ${isActive ? 'bg-white/5' : ''}`}>
+                        <Icon size={13} className={isActive ? 'text-slate-300' : isDone ? 'text-slate-500' : 'text-slate-700'} />
                         <span className={`text-sm flex-1 ${isActive ? 'text-slate-100' : isDone ? 'text-slate-400' : 'text-slate-700'}`}
-                          style={{ fontFamily: "'JetBrains Mono', monospace" }}>{label}</span>
+                          style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{label}</span>
 
                         {isActive && (
-                          <span className="flex items-center gap-1.5 text-xs text-violet-400">
-                            <span className="w-3 h-3 rounded-full border-2 border-violet-400 border-t-transparent animate-spin" />
+                          <span className="flex items-center gap-1.5 text-xs text-slate-300">
+                            <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
                             scanning
                           </span>
                         )}
@@ -1098,7 +1097,7 @@ export default function Dashboard() {
                     {approvedItems.size < remediationPlan.length ? (
                       <button
                         onClick={() => setApprovedItems(new Set(remediationPlan.map(p => p.resource)))}
-                        className="text-xs text-slate-400 hover:text-violet-300 border border-white/8 hover:border-violet-500/30 hover:bg-violet-500/5 px-3 py-2 rounded-lg transition-colors">
+                        className="text-xs text-slate-400 hover:text-white border border-white/8 hover:border-white/15 hover:bg-white/5 px-3 py-2 rounded-lg transition-colors">
                         Approve all
                       </button>
                     ) : (
@@ -1111,7 +1110,7 @@ export default function Dashboard() {
                     <button
                       onClick={handleApprove}
                       disabled={approvedItems.size === 0}
-                      className="flex items-center gap-2 text-sm font-semibold bg-violet-500 hover:bg-violet-400 disabled:opacity-40 disabled:cursor-not-allowed text-white px-5 py-2 rounded-lg transition-colors">
+                      className="flex items-center gap-2 text-sm font-semibold bg-amber-400 hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-[#1d1503] px-5 py-2 rounded-lg transition-colors">
                       Apply {approvedItems.size} {approvedItems.size === 1 ? 'fix' : 'fixes'}
                     </button>
                   </div>
@@ -1125,12 +1124,12 @@ export default function Dashboard() {
                     const whyText    = resourceReasons[item.resource] || info?.risk || 'Vulnerability detected';
                     return (
                       <div key={i} className={`rounded-xl border transition-all duration-200 overflow-hidden ${
-                        isApproved ? 'border-violet-700/40 bg-violet-950/10' : 'border-white/8 bg-[#111116]'
+                        isApproved ? 'border-white/15 bg-white/5' : 'border-white/8 bg-[#111116]'
                       }`}>
                         <div className="flex items-start gap-4 px-5 py-4">
                           {/* Icon */}
                           <div className={`w-9 h-9 rounded-lg border flex items-center justify-center text-base shrink-0 mt-0.5 ${
-                            isApproved ? 'bg-violet-500/10 border-violet-500/20' : 'bg-white/4 border-white/8'
+                            isApproved ? 'bg-white/5 border-white/15' : 'bg-white/4 border-white/8'
                           }`}>
                             {info?.icon ?? '🔧'}
                           </div>
@@ -1156,8 +1155,8 @@ export default function Dashboard() {
                             })}
                             className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${
                               isApproved
-                                ? 'bg-violet-500/15 border-violet-500/30 text-violet-300 hover:bg-red-950/20 hover:border-red-700/30 hover:text-red-400'
-                                : 'bg-white/4 border-white/8 text-slate-500 hover:bg-violet-500/10 hover:border-violet-500/20 hover:text-violet-400'
+                                ? 'bg-white/10 border-white/15 text-slate-200 hover:bg-red-950/20 hover:border-red-700/30 hover:text-red-400'
+                                : 'bg-white/4 border-white/8 text-slate-500 hover:bg-white/5 hover:border-white/15 hover:text-white'
                             }`}
                           >
                             {isApproved ? 'Approved ✓' : 'Approve'}
@@ -1175,7 +1174,7 @@ export default function Dashboard() {
               <div className="rounded-2xl border border-white/8 bg-[#111116] p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                     <h2 className="font-semibold text-slate-100 text-sm">Applying fixes</h2>
                   </div>
                   <span className="text-xs text-slate-500">
@@ -1184,7 +1183,7 @@ export default function Dashboard() {
                 </div>
                 {remediationSteps.length > 0 && (
                   <div className="w-full h-1 rounded-full mb-5 overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
-                    <div className="h-full rounded-full bg-violet-500 transition-all duration-500"
+                    <div className="h-full rounded-full bg-white transition-all duration-500"
                       style={{ width: `${(remediationSteps.filter(s => s.status === 'success').length / remediationSteps.length) * 100}%` }} />
                   </div>
                 )}
@@ -1193,14 +1192,14 @@ export default function Dashboard() {
                     const info = REMEDIATION_INFO[step.funcName];
                     return (
                       <div key={i} className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-sm transition-all ${
-                        step.status === 'success' ? 'border-violet-700/40 bg-violet-950/20' :
+                        step.status === 'success' ? 'border-white/15 bg-white/5' :
                         step.status === 'error'   ? 'border-red-700/40 bg-red-950/20'       :
                                                     'border-white/6 bg-white/2'
                       }`}>
                         <span className="text-base w-5 text-center shrink-0">{info?.icon ?? '🔧'}</span>
                         <span className="flex-1 text-slate-300">{info?.title ?? step.funcName}</span>
                         <span className="text-xs font-mono text-slate-600">{step.resource}</span>
-                        {step.status === 'success' && <CheckCircle size={14} className="text-violet-400 shrink-0" />}
+                        {step.status === 'success' && <CheckCircle size={14} className="text-slate-300 shrink-0" />}
                         {step.status === 'error'   && <XCircle    size={14} className="text-red-400 shrink-0" />}
                         {step.status === 'running' && <span className="w-3 h-3 rounded-full border-2 border-amber-400 border-t-transparent animate-spin shrink-0" />}
                       </div>
@@ -1227,14 +1226,14 @@ export default function Dashboard() {
                   <div className="flex items-center gap-3">
                     <span className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border ${
                       fixedCount > 0
-                        ? 'text-violet-400 border-violet-700/40 bg-violet-950/20'
+                        ? 'text-slate-300 border-white/15 bg-white/5'
                         : 'text-emerald-400 border-emerald-700/40 bg-emerald-950/20'
                     }`}>
                       <CheckCircle size={11} />
                       {fixedCount > 0 ? `${fixedCount} ${fixedCount === 1 ? 'fix' : 'fixes'} applied` : 'No vulnerabilities found'}
                     </span>
                     <button onClick={startScan}
-                      className="flex items-center gap-2 bg-violet-500 hover:bg-violet-400 text-white font-semibold px-4 py-2 rounded-lg transition-colors text-sm">
+                      className="flex items-center gap-2 bg-white hover:bg-slate-200 text-[#09090b] font-semibold px-4 py-2 rounded-lg transition-colors text-sm">
                       <Play size={12} className="fill-current" /> Scan again
                     </button>
                   </div>
@@ -1286,7 +1285,7 @@ export default function Dashboard() {
               <div className="rounded-xl border border-white/8 bg-[#111116] p-5">
                 {feedbackSubmitted ? (
                   <div className="flex items-center gap-2 text-sm text-slate-400">
-                    <CheckCircle size={15} className="text-violet-400 shrink-0" />
+                    <CheckCircle size={15} className="text-slate-300 shrink-0" />
                     Thanks for your feedback!
                   </div>
                 ) : (
@@ -1315,7 +1314,7 @@ export default function Dashboard() {
                           onChange={e => setFeedbackMessage(e.target.value)}
                           placeholder="Anything else to share? (optional)"
                           rows={2}
-                          className="w-full rounded-lg px-3 py-2 text-sm text-slate-300 placeholder-slate-600 resize-none focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors mb-3"
+                          className="w-full rounded-lg px-3 py-2 text-sm text-slate-300 placeholder-slate-600 resize-none focus:outline-none focus:ring-2 focus:ring-white/20 transition-colors mb-3"
                           style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
                         />
                         <button
@@ -1329,7 +1328,7 @@ export default function Dashboard() {
                             setFeedbackSubmitted(true);
                             setFeedbackScanId(lastScan.id);
                           }}
-                          className="text-xs bg-violet-500 hover:bg-violet-400 text-white font-medium px-4 py-2 rounded-lg transition-colors"
+                          className="text-xs bg-white hover:bg-slate-200 text-[#09090b] font-medium px-4 py-2 rounded-lg transition-colors"
                         >
                           Submit feedback
                         </button>
@@ -1350,16 +1349,16 @@ export default function Dashboard() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
                 { label: 'Total scans',         value: String(metrics?.total_scans ?? '—'), sub: 'all time',        Icon: Activity,   color: 'text-slate-100'  },
-                { label: 'Success rate',        value: metrics?.success_rate ?? '—',        sub: 'scans completed',   Icon: TrendingUp, color: 'text-violet-400' },
+                { label: 'Success rate',        value: metrics?.success_rate ?? '—',        sub: 'scans completed',   Icon: TrendingUp, color: 'text-slate-300' },
                 { label: 'Avg fix time',        value: metrics?.avg_mttr ?? '—',            sub: 'per scan',        Icon: Clock,      color: 'text-slate-100'  },
-                { label: 'Verification rate',   value: metrics?.verification_pass_rate ?? 'N/A', sub: 'fixes confirmed', Icon: ShieldCheck, color: 'text-violet-400' },
+                { label: 'Verification rate',   value: metrics?.verification_pass_rate ?? 'N/A', sub: 'fixes confirmed', Icon: ShieldCheck, color: 'text-slate-300' },
               ].map(({ label, value, sub, Icon, color }) => (
                 <div key={label} className="bg-[#111116] border border-white/8 rounded-xl p-5">
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-xs text-slate-500 font-medium">{label}</p>
                     <Icon size={14} className="text-slate-700" />
                   </div>
-                  <p className={`text-2xl font-bold tabular-nums ${color}`} style={{ fontFamily: "'JetBrains Mono', monospace" }}>{value}</p>
+                  <p className={`text-2xl font-bold tabular-nums ${color}`} style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{value}</p>
                   <p className="text-xs text-slate-600 mt-1">{sub}</p>
                 </div>
               ))}
@@ -1411,12 +1410,12 @@ export default function Dashboard() {
                             <p className="text-xs text-slate-600">findings</p>
                           </div>
                           <div className="hidden sm:block text-center">
-                            <p className="text-sm font-semibold text-violet-400">{Math.min(scan.remediations_count ?? 0, scan.findings_count ?? 0)}</p>
+                            <p className="text-sm font-semibold text-slate-300">{Math.min(scan.remediations_count ?? 0, scan.findings_count ?? 0)}</p>
                             <p className="text-xs text-slate-600">fixed</p>
                           </div>
                           <div className="text-right">
                             <span className={`text-xs px-2 py-0.5 rounded-full font-medium border ${
-                              scan.verified               ? 'bg-violet-500/10 text-violet-400 border-violet-700/40' :
+                              scan.verified               ? 'bg-white/5 text-slate-300 border-white/15' :
                               scan.status === 'SECURE'    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-700/40' :
                               scan.status === 'COMPLETED' ? 'bg-blue-500/10 text-blue-400 border-blue-700/40'      :
                               scan.status === 'ABORTED'   ? 'bg-slate-800 text-slate-400 border-slate-700'         :
@@ -1477,7 +1476,7 @@ export default function Dashboard() {
                                     {detail.remediations.map((r, i) => (
                                       <div key={i} className="flex items-center gap-2.5 text-xs py-1">
                                         {r.status === 'SUCCESS'
-                                          ? <CheckCircle size={12} className="text-violet-400 shrink-0" />
+                                          ? <CheckCircle size={12} className="text-slate-300 shrink-0" />
                                           : <XCircle size={12} className="text-red-400 shrink-0" />}
                                         <span className="text-slate-300 font-mono">{r.resource_name}</span>
                                         <span className="text-slate-600">{TOOL_LABEL[r.action] ?? r.action}</span>
@@ -1525,7 +1524,7 @@ export default function Dashboard() {
                   {accounts.length === 0 ? (
                     <div className="px-5 py-6 flex flex-col items-center gap-2">
                       <p className="text-sm text-slate-600">No AWS accounts connected.</p>
-                      <Link href="/onboarding" className="text-xs text-violet-400 hover:text-violet-300 transition-colors">Connect an account →</Link>
+                      <Link href="/onboarding" className="text-xs text-slate-300 hover:text-white transition-colors">Connect an account →</Link>
                     </div>
                   ) : (
                     accounts.map(a => (
@@ -1549,7 +1548,7 @@ export default function Dashboard() {
                 </div>
                 {accounts.length > 0 && accounts.length < 3 && (
                   <div className="px-5 py-3 border-t border-white/6">
-                    <Link href="/onboarding" className="text-xs text-violet-400 hover:text-violet-300 transition-colors">+ Connect another account</Link>
+                    <Link href="/onboarding" className="text-xs text-slate-300 hover:text-white transition-colors">+ Connect another account</Link>
                   </div>
                 )}
               </div>
@@ -1586,7 +1585,7 @@ export default function Dashboard() {
                             type="checkbox"
                             checked={checked}
                             onChange={() => setProtectedUsers(prev => checked ? prev.filter(x => x !== u) : [...prev, u])}
-                            className="accent-violet-500 w-4 h-4"
+                            className="accent-slate-200 w-4 h-4"
                           />
                         </label>
                       );
@@ -1594,8 +1593,8 @@ export default function Dashboard() {
                   )}
                 </div>
                 {protectedUsers.length > 0 && (
-                  <div className="px-5 py-3 border-t border-white/6 bg-violet-500/5">
-                    <p className="text-xs text-violet-400">{protectedUsers.length} user{protectedUsers.length > 1 ? 's' : ''} protected · applied to next scan</p>
+                  <div className="px-5 py-3 border-t border-white/6 bg-white/5">
+                    <p className="text-xs text-slate-300">{protectedUsers.length} user{protectedUsers.length > 1 ? 's' : ''} protected · applied to next scan</p>
                   </div>
                 )}
               </div>
@@ -1648,22 +1647,22 @@ export default function Dashboard() {
                     <p className="text-sm font-semibold text-slate-100">Get in touch</p>
                     <p className="text-xs text-slate-600 mt-0.5">Questions, bugs, or ideas? Reach out directly.</p>
                   </div>
-                  <Link href="/developer" className="text-xs text-violet-400 hover:text-violet-300 transition-colors">Developer page →</Link>
+                  <Link href="/developer" className="text-xs text-slate-300 hover:text-white transition-colors">Developer page →</Link>
                 </div>
                 <div className="px-5 py-4 flex flex-col gap-3">
                   <a href="mailto:glen.louis08@gmail.com" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-violet-400 transition-colors group">
-                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-violet-500/30 transition-colors text-xs">✉</span>
+                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-white transition-colors group">
+                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-white/15 transition-colors text-xs">✉</span>
                     glen.louis08@gmail.com
                   </a>
                   <a href="https://www.linkedin.com/in/marian-glen-louis" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-violet-400 transition-colors group">
-                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-violet-500/30 transition-colors text-xs">in</span>
+                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-white transition-colors group">
+                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-white/15 transition-colors text-xs">in</span>
                     LinkedIn
                   </a>
                   <a href="https://github.com/glenlouis8" target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-violet-400 transition-colors group">
-                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-violet-500/30 transition-colors text-xs">⌥</span>
+                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-white transition-colors group">
+                    <span className="w-7 h-7 rounded-lg flex items-center justify-center border border-white/8 group-hover:border-white/15 transition-colors text-xs">⌥</span>
                     GitHub
                   </a>
                 </div>

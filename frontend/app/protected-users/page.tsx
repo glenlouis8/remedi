@@ -71,13 +71,12 @@ function ProtectedUsersInner() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       <header className="shrink-0 border-b border-white/6 px-8 h-14 flex items-center">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-            <ShieldCheck size={15} className="text-violet-400" />
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+            <ShieldCheck size={15} className="text-slate-300" />
           </div>
           <span className="font-semibold tracking-tight text-white">Remedi</span>
         </Link>
@@ -103,7 +102,7 @@ function ProtectedUsersInner() {
           <div className="rounded-xl border border-white/8 overflow-hidden" style={{ background: 'rgba(14,14,18,0.8)' }}>
             {loadingUsers ? (
               <div className="px-5 py-8 flex items-center justify-center">
-                <div className="w-5 h-5 rounded-full border-2 border-violet-500/30 border-t-violet-400 animate-spin" />
+                <div className="w-5 h-5 rounded-full border-2 border-white/15 border-t-white animate-spin" />
               </div>
             ) : users.length === 0 ? (
               <div className="px-5 py-6 text-sm text-slate-500 text-center">No IAM users found in this account.</div>
@@ -118,7 +117,7 @@ function ProtectedUsersInner() {
                       onClick={() => toggle(user)}
                       className={`flex items-center gap-3 px-5 py-3.5 transition-colors ${isCredUser ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:bg-white/3'}`}
                     >
-                      <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${isChecked ? 'bg-violet-500' : 'border border-white/20'}`}>
+                      <div className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${isChecked ? 'bg-white' : 'border border-white/20'}`}>
                         {isChecked && (
                           <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                             <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -157,7 +156,7 @@ function ProtectedUsersInner() {
             <button
               onClick={() => save(false)}
               disabled={saving || loadingUsers}
-              className="flex-1 flex items-center justify-center gap-2 bg-violet-500 hover:bg-violet-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-lg transition-colors text-sm"
+              className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#09090b] font-semibold py-2.5 rounded-lg transition-colors text-sm"
             >
               {saving ? 'Saving…' : <><span>Save & continue</span><ArrowRight size={14} /></>}
             </button>

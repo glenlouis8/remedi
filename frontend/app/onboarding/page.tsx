@@ -92,14 +92,13 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');`}</style>
+    <div className="min-h-screen bg-[#09090b] text-white flex flex-col" style={{ fontFamily: "var(--font-geologica), sans-serif" }}>
 
       {/* Top nav */}
       <header className="shrink-0 border-b border-white/6 px-8 h-14 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.25)' }}>
-            <ShieldCheck size={15} className="text-violet-400" />
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+            <ShieldCheck size={15} className="text-slate-300" />
           </div>
           <span className="font-semibold tracking-tight text-white">Remedi</span>
         </Link>
@@ -158,13 +157,13 @@ export default function OnboardingPage() {
         <div className="rounded-xl border border-white/8 p-4 space-y-3" style={{ background: 'rgba(14,14,18,0.8)' }}>
           <div className="flex items-center gap-2">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Step 1 — Create IAM credentials</p>
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: 'rgba(139,92,246,0.15)', color: '#a78bfa', border: '1px solid rgba(139,92,246,0.2)' }}>Recommended</span>
+            <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: 'rgba(255,255,255,0.15)', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.2)' }}>Recommended</span>
           </div>
           <a
             href="https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https://remedi-cloudformation-templates.s3.amazonaws.com/remedi-agent.yaml&stackName=remedi-agent"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between w-full bg-violet-500 hover:bg-violet-400 text-white rounded-lg px-4 py-2.5 font-medium text-sm transition-colors"
+            className="flex items-center justify-between w-full bg-white hover:bg-slate-200 text-[#09090b] rounded-lg px-4 py-2.5 font-medium text-sm transition-colors"
           >
             <span>Launch AWS setup</span>
             <ExternalLink size={14} />
@@ -177,7 +176,7 @@ export default function OnboardingPage() {
               href="https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringText=remedi-agent"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs text-violet-500 hover:text-violet-400 transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white transition-colors"
             >
               Already set up? View your stack <ExternalLink size={10} />
             </a>
@@ -202,7 +201,7 @@ export default function OnboardingPage() {
                 placeholder="e.g. Production, Dev, Personal"
                 maxLength={40}
                 autoComplete="off"
-                className="w-full rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors"
+                className="w-full rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-white/20 transition-colors"
                 style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
               />
             </div>
@@ -217,15 +216,15 @@ export default function OnboardingPage() {
                 onDrop={handleDrop}
                 className="w-full rounded-xl px-4 py-5 flex flex-col items-center gap-2 cursor-pointer transition-all"
                 style={{
-                  border: `2px dashed ${csvParsed || dragging ? 'rgba(139,92,246,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                  background: csvParsed || dragging ? 'rgba(139,92,246,0.05)' : 'transparent',
+                  border: `2px dashed ${csvParsed || dragging ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.08)'}`,
+                  background: csvParsed || dragging ? 'rgba(255,255,255,0.05)' : 'transparent',
                 }}
               >
                 {csvParsed ? (
                   <>
-                    <CheckCircle size={18} className="text-violet-400" />
-                    <p className="text-sm text-violet-300 font-medium">Credentials loaded</p>
-                    <p className="text-xs text-slate-500" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{accessKey}</p>
+                    <CheckCircle size={18} className="text-slate-300" />
+                    <p className="text-sm text-slate-200 font-medium">Credentials loaded</p>
+                    <p className="text-xs text-slate-500" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{accessKey}</p>
                   </>
                 ) : (
                   <>
@@ -252,8 +251,8 @@ export default function OnboardingPage() {
                 onChange={(e) => { setAccessKey(e.target.value.trim()); setCsvParsed(false); }}
                 placeholder="AKIAIOSFODNN7EXAMPLE"
                 autoComplete="off"
-                className="w-full rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" }}
+                className="w-full rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-white/20 transition-colors"
+                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "var(--font-jetbrains-mono), monospace" }}
                 required
               />
             </div>
@@ -267,8 +266,8 @@ export default function OnboardingPage() {
                   onChange={(e) => { setSecretKey(e.target.value.trim()); setCsvParsed(false); }}
                   placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfi…"
                   autoComplete="new-password"
-                  className="w-full rounded-lg px-4 py-2.5 pr-10 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" }}
+                  className="w-full rounded-lg px-4 py-2.5 pr-10 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-white/20 transition-colors"
+                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "var(--font-jetbrains-mono), monospace" }}
                   required
                 />
                 <button type="button" onClick={() => setShowSecret(v => !v)}
@@ -288,7 +287,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={loading || !accessKey || !secretKey}
-              className="w-full bg-violet-500 hover:bg-violet-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-lg transition-colors text-sm"
+              className="w-full bg-white hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#09090b] font-semibold py-2.5 rounded-lg transition-colors text-sm"
             >
               {loading ? 'Connecting…' : 'Connect account'}
             </button>
